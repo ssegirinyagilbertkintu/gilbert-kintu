@@ -1,0 +1,73 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: pink;
+    color: red;
+}
+
+header {
+    background-color: violet;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background-color: burlywood;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: yellow;
+}
+
+.welcome {
+    text-align: center;
+    padding: 70px 20px;
+    background-color: white;
+}
+
+.welcome h2 {
+    font-size: 36px;
+    color: cadetblue;
+}
+
+.welcome p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: blue;
+}
+
+.about {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+footer {
+    background-color: violet;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}

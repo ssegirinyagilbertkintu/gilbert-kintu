@@ -1,0 +1,162 @@
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #1f2328;
+  line-height: 1.6;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: #0f294a;
+  color: #ffffff;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header h1 {
+  font-size: 1.5rem;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-list a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+/* Main Card Layout */
+.container {
+  max-width: 600px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+  margin-bottom: 0.35rem;
+  color: #0f294a;
+}
+
+.card > p {
+  color: #57606a;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #8c959f;
+  border-radius: 6px;
+}
+
+.btn-submit {
+  background-color: #0969da;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #0550ae;
+}
+
+/* Feedback Message Box */
+#feedback-message {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  display: none;
+}
+
+#feedback-message.error {
+  display: block;
+  background-color: #ffebe9;
+  color: #cf222e;
+  border: 1px solid #ff8182;
+}
+
+#feedback-message.success {
+  display: block;
+  background-color: #dafbe1;
+  color: #1a7f37;
+  border: 1px solid #4ac26b;
+}
+
+/* REQUIREMENT 3B: Visible Keyboard-Focus Style */
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ff9900;
+  outline-offset: 2px;
+}
+
+/* REQUIREMENT 3A: Two CSS Rules for Narrow Phone Screens */
+@media (max-width: 600px) {
+  /* Rule 1: Stack header title and navigation vertically instead of squeezing side-by-side */
+  .site-header,
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  /* Rule 2: Reduce card padding and make submit button full-width for easy thumb tapping */
+  .card {
+    padding: 1.25rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+  }
+}

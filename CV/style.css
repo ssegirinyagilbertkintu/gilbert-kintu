@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: "Times New Roman", Times, serif;
+  background-color: white;
+  color: black;
+}
+
+.cv-container {
+  border: 1px solid grey;
+  padding: 18px 14px 28px 14px;
+  background-color: white;
+}
+
+.cv-title {
+  margin: 0 0 18px 0;
+  text-align: center;
+  font-size: 46px;
+  font-weight: 700;
+  color: red;
+  letter-spacing: 0.5px;
+}
+
+.title-divider {
+  border: 0;
+  height: 11px;
+  background-color: black;
+  margin: 0 0 24px 0;
+}
+
+.cv-section {
+  margin-bottom: 24px;
+}
+
+.section-heading {
+  margin: 0 0 18px 0;
+  font-size: 27px;
+  font-weight: 700;
+  color:blue;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-item {
+  margin: 0 0 22px 0;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.list-item {
+  margin: 0 0 24px 0;
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+/* First table: Educational Background */
+.education-table {
+  border-collapse: separate;
+  border-spacing: 2px;
+  border: 1px solid gainsboro;
+  padding: 1px;
+  font-size: 23px;
+}
+
+.education-table th,
+.education-table td {
+  border: 1px solid grey;
+  padding: 2px 5px;
+  text-align: left;
+  font-weight: 400;
+}
+
+/* Second table: Names / Class / Combination */
+.students-table {
+  border-collapse: separate;
+  border-spacing: 14px;
+  border: 4px solid grey;
+  padding: 4px;
+  font-size: 23px;
+}
+
+.students-table th,
+.students-table td {
+  border: 1px solid grey;
+  padding: 22px 26px;
+  text-align: left;
+  font-weight: 400;
+}
+
+.cv-footer {
+  margin-top: 18px;
+}
+
+.about-link {
+  font-size: 23px;
+  color: blue;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

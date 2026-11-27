@@ -1,0 +1,129 @@
+/* Reset & Page Centering */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* Calculator Body */
+.calculator {
+  background-color: black;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 18px 35px rgba(33, 30, 30, 0.25);
+}
+
+/* Display Screen */
+.display {
+  background-color: rgb(26, 23, 23);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  text-align: right;
+  border: 1px solid rgb(70, 70, 105);
+}
+
+.previous-operand {
+  color: rgb(148, 138, 138);
+  font-size: 0.9rem;
+  min-height: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.current-operand {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: rgb(54, 39, 39);
+  font-size: 2.25rem;
+  font-weight: 600;
+  text-align: right;
+  outline: none;
+}
+
+/* 4-Column Keypad Grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.span-two {
+  grid-column: span 2;
+}
+
+/* Button Base Styles */
+.btn {
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  padding: 1rem 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background-color: cornsilk;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Button Variants */
+.btn-clear {
+  background-color: red;
+  color: white;
+  font-weight: 600;
+}
+
+.btn-clear:hover {
+  background-color: red;
+}
+
+.btn-action {
+  background-color: grey;
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.btn-action:hover {
+  background-color: white;
+}
+
+.btn-operator {
+  background-color: rgb(67, 67, 182);
+  color: white;
+  font-size: 1.4rem;
+}
+
+.btn-operator:hover {
+  background-color: lightblue;
+}
+
+.btn-equals {
+  background-color: green;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.btn-equals:hover {
+  background-color: greenyellow;
+}
