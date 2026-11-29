@@ -1,27 +1,361 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Gilbert Kintu — Web Portfolio</title>
     <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
-        h1 { color: #333; }
-        ul { list-style-type: none; padding: 0; }
-        li { margin: 10px 0; }
-        a { text-decoration: none; color: #0066cc; font-size: 18px; }
-        a:hover { text-decoration: underline; }
+        :root {
+            --bg: #0b0f19;
+            --surface: #131a2a;
+            --surface-hover: #192236;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --badge-bg: rgba(56, 189, 248, 0.12);
+        }
+
+        [data-theme="light"] {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --surface-hover: #f8fafc;
+            --border: #e2e8f0;
+            --border-hover: #2563eb;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --badge-bg: rgba(37, 99, 235, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            padding: 32px 20px 60px;
+        }
+
+        .wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* Top Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .theme-btn {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        header {
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            background: var(--badge-bg);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 580px;
+        }
+
+        /* Bento Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            list-style: none;
+        }
+
+        .grid li:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 14px 30px var(--accent-glow);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .project-num {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--badge-bg);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .arrow {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .card:hover .arrow {
+            transform: translate(3px, -3px);
+            color: var(--accent);
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .tag-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    <h1>My Web Development Projects</h1>
-    <p>Welcome to my portfolio. Below are the projects I have been working on:</p>
-    <ul>
-        <li><a href="CV/gilbert.html">My CV</a></li>
-        <li><a href="Calculator/CALCULATOR.html">Calculator Project</a></li>
-        <li><a href="REGISTRATION%20FORM/dex.html">Registration Form</a></li>
-        <li><a href="web/web.html">My Football Club (Web Project)</a></li>
-        <li><a href="loo/loo.html">Campus Help Desk (Loo Project)</a></li>
-    </ul>
+    <div class="wrapper">
+        <nav>
+            <div class="brand">
+                <span class="status-dot"></span>
+                <span>Gilbert Kintu</span>
+            </div>
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">☀️ Light Mode</button>
+        </nav>
+
+        <header>
+            <span class="eyebrow">Web Development Portfolio</span>
+            <h1>Building clean, functional web experiences.</h1>
+            <p>Welcome to my workspace. Explore my latest front-end projects, interactive tools, and web applications below.</p>
+        </header>
+
+        <ul class="grid">
+            <li>
+                <a class="card" href="CV/gilbert.html">
+                    <div>
+                        <div class="card-top">
+                            <span class="project-num">01 / FEATURED</span>
+                            <span class="arrow">↗</span>
+                        </div>
+                        <h2>My Curriculum Vitae</h2>
+                        <p>A structured overview of my academic background, technical skills, and personal profile.</p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">Profile</span>
+                    </div>
+                </a>
+            </li>
+
+            <li>
+                <a class="card" href="Calculator/CALCULATOR.html">
+                    <div>
+                        <div class="card-top">
+                            <span class="project-num">02</span>
+                            <span class="arrow">↗</span>
+                        </div>
+                        <h2>Calculator Project</h2>
+                        <p>Interactive browser calculator built for quick arithmetic operations.</p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">UI Logic</span>
+                    </div>
+                </a>
+            </li>
+
+            <li>
+                <a class="card" href="REGISTRATION%20FORM/dex.html">
+                    <div>
+                        <div class="card-top">
+                            <span class="project-num">03</span>
+                            <span class="arrow">↗</span>
+                        </div>
+                        <h2>Registration Form</h2>
+                        <p>Clean user onboarding form with structured input fields and validation.</p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Forms</span>
+                        <span class="tag">CSS</span>
+                    </div>
+                </a>
+            </li>
+
+            <li>
+                <a class="card" href="web/web.html">
+                    <div>
+                        <div class="card-top">
+                            <span class="project-num">04</span>
+                            <span class="arrow">↗</span>
+                        </div>
+                        <h2>My Football Club</h2>
+                        <p>Dedicated club showcase featuring team highlights, fixtures, and fan info.</p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Web Design</span>
+                        <span class="tag">Sports</span>
+                    </div>
+                </a>
+            </li>
+
+            <li>
+                <a class="card" href="loo/loo.html">
+                    <div>
+                        <div class="card-top">
+                            <span class="project-num">05</span>
+                            <span class="arrow">↗</span>
+                        </div>
+                        <h2>Campus Help Desk</h2>
+                        <p>Student support portal designed to streamline campus inquiries and assistance.</p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Portal</span>
+                        <span class="tag">Campus</span>
+                    </div>
+                </a>
+            </li>
+        </ul>
+
+        <footer>
+            <span>&copy; 2026 Gilbert Kintu</span>
+            <a href="https://github.com/ssegirinyagilbertkintu" target="_blank" rel="noopener">GitHub Profile &rarr;</a>
+        </footer>
+    </div>
+
+    <script>
+        const btn = document.getElementById('themeToggle');
+        const root = document.documentElement;
+
+        btn.addEventListener('click', () => {
+            const isDark = root.getAttribute('data-theme') === 'dark';
+            root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            btn.textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+        });
+    </script>
 </body>
 </html>
